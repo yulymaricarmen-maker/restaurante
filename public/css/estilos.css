@@ -1,0 +1,428 @@
+
+/* =====================================================
+   RESTAURANTE LA FAMILIA
+   Hoja de estilos principal
+   ===================================================== */
+
+/* 1. Variables generales */
+:root {
+    --color-fondo: #f5f5f5;
+    --color-blanco: #ffffff;
+    --color-negro: #171717;
+    --color-negro-suave: #222222;
+    --color-dorado: #c9a227;
+    --color-dorado-hover: #ad891c;
+    --color-texto: #333333;
+    --color-texto-suave: #777777;
+    --color-borde: #e5e5e5;
+    --color-exito: #198754;
+    --color-error: #dc3545;
+    --color-aviso: #f0ad4e;
+
+    --radio: 12px;
+    --sombra: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+/* 2. Configuración general */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* 3. Estructura principal */
+.contenedor-sistema {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* 4. Menú lateral */
+.menu-lateral {
+    width: 250px;
+    min-height: 100vh;
+    background-color: var(--color-negro);
+    color: var(--color-blanco);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    padding: 22px 15px;
+}
+
+.logo-restaurante {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 10px 25px;
+    border-bottom: 1px solid #383838;
+    margin-bottom: 25px;
+}
+
+.logo-icono {
+    width: 43px;
+    height: 43px;
+    border-radius: 10px;
+    background-color: var(--color-dorado);
+    color: var(--color-negro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.logo-texto h2 {
+    font-size: 16px;
+    color: var(--color-dorado);
+}
+
+.logo-texto p {
+    font-size: 11px;
+    color: #bbbbbb;
+}
+
+.menu-titulo {
+    color: #999999;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 10px 12px;
+}
+
+.menu-enlace {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #cccccc;
+    padding: 12px;
+    margin-bottom: 5px;
+    border-radius: 8px;
+    transition: 0.2s ease;
+}
+
+.menu-enlace:hover,
+.menu-enlace.activo {
+    background-color: #333333;
+    color: var(--color-dorado);
+}
+
+.menu-enlace .icono {
+    width: 22px;
+    text-align: center;
+    font-size: 17px;
+}
+
+/* 5. Área de contenido */
+.contenido-principal {
+    width: calc(100% - 250px);
+    min-height: 100vh;
+    margin-left: 250px;
+}
+
+/* 6. Barra superior */
+.barra-superior {
+    height: 75px;
+    background-color: var(--color-blanco);
+    border-bottom: 1px solid var(--color-borde);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+}
+
+.barra-superior h1 {
+    font-size: 20px;
+    color: var(--color-negro);
+}
+
+.usuario-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.usuario-avatar {
+    width: 38px;
+    height: 38px;
+    background-color: var(--color-dorado);
+    color: var(--color-negro);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* 7. Contenido de las páginas */
+.contenido {
+    padding: 30px;
+}
+
+.encabezado-pagina {
+    margin-bottom: 25px;
+}
+
+.encabezado-pagina h2 {
+    color: var(--color-negro);
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.encabezado-pagina p {
+    color: var(--color-texto-suave);
+}
+
+/* 8. Tarjetas */
+.tarjetas-resumen {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.tarjeta {
+    background-color: var(--color-blanco);
+    border-radius: var(--radio);
+    padding: 22px;
+    box-shadow: var(--sombra);
+    border: 1px solid var(--color-borde);
+}
+
+.tarjeta h3 {
+    font-size: 13px;
+    color: var(--color-texto-suave);
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+.tarjeta .valor {
+    font-size: 26px;
+    font-weight: bold;
+    color: var(--color-negro);
+}
+
+.tarjeta .detalle {
+    color: var(--color-texto-suave);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.tarjeta-icono {
+    color: var(--color-dorado);
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+/* 9. Paneles */
+.panel {
+    background-color: var(--color-blanco);
+    border-radius: var(--radio);
+    padding: 22px;
+    box-shadow: var(--sombra);
+    border: 1px solid var(--color-borde);
+    margin-bottom: 22px;
+}
+
+.panel-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.panel-encabezado h3 {
+    font-size: 17px;
+    color: var(--color-negro);
+}
+
+/* 10. Botones */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+.btn-dorado {
+    background-color: var(--color-dorado);
+    color: var(--color-negro);
+}
+
+.btn-dorado:hover {
+    background-color: var(--color-dorado-hover);
+}
+
+.btn-negro {
+    background-color: var(--color-negro);
+    color: var(--color-blanco);
+}
+
+.btn-negro:hover {
+    background-color: var(--color-negro-suave);
+}
+
+.btn-secundario {
+    background-color: #eeeeee;
+    color: var(--color-texto);
+}
+
+/* 11. Formularios */
+.form-grupo {
+    margin-bottom: 18px;
+}
+
+.form-grupo label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+    color: var(--color-texto);
+}
+
+.form-control {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    background-color: var(--color-blanco);
+    outline: none;
+}
+
+.form-control:focus {
+    border-color: var(--color-dorado);
+    box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.15);
+}
+
+/* 12. Tablas */
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabla th,
+.tabla td {
+    padding: 13px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.tabla th {
+    background-color: #f8f8f8;
+    color: var(--color-negro);
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.tabla tr:hover td {
+    background-color: #fafafa;
+}
+
+/* 13. Estados */
+.estado {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.estado-activo {
+    background-color: #d1e7dd;
+    color: #0f5132;
+}
+
+.estado-pendiente {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.estado-inactivo {
+    background-color: #f8d7da;
+    color: #842029;
+}
+
+/* 14. Diseño adaptable */
+@media (max-width: 1100px) {
+    .tarjetas-resumen {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .menu-lateral {
+        width: 70px;
+        padding: 15px 8px;
+    }
+
+    .logo-texto,
+    .menu-titulo,
+    .menu-enlace span:not(.icono) {
+        display: none;
+    }
+
+    .logo-restaurante {
+        justify-content: center;
+        padding: 5px 0 20px;
+    }
+
+    .menu-enlace {
+        justify-content: center;
+    }
+
+    .contenido-principal {
+        width: calc(100% - 70px);
+        margin-left: 70px;
+    }
+
+    .barra-superior {
+        padding: 0 15px;
+    }
+
+    .contenido {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .tarjetas-resumen {
+        grid-template-columns: 1fr;
+    }
+
+    .barra-superior h1 {
+        font-size: 16px;
+    }
+}
